@@ -1,0 +1,133 @@
+/* Media styles that match Searchweather.css glassy look */
+
+/* Container that groups images and videos next to the weather card */
+.media-wrapper {
+  width: 300px;                 /* same width as .weather-container */
+  margin-top: 18px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr; /* two-up grid (images & videos) */
+}
+
+/* Single media card */
+.media-card {
+  position: relative;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(8px);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.09);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hover lift to match weather-container hover */
+.media-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+}
+
+/* Images: maintain aspect ratio and cover the card */
+.media-card img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  aspect-ratio: 16/10;
+}
+
+/* Videos: responsive, cover, hide native controls if you want custom overlay */
+.media-card video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 16/10;
+  background: #000;
+}
+
+/* Optional thin white border (soft) to integrate with weather card text color */
+.media-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+/* Caption overlay (small text at bottom) */
+.media-caption {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  padding: 6px 8px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.35));
+  color: #ffffff;
+  font-size: 12px;
+  border-radius: 8px;
+  text-align: left;
+  backdrop-filter: blur(2px);
+}
+
+/* Play button overlay for videos */
+.play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none; /* so clicks go to video element if desired */
+}
+
+.play-overlay svg {
+  width: 52px;
+  height: 52px;
+  background: rgba(0,123,255,0.95);
+  border-radius: 50%;
+  padding: 10px;
+  box-shadow: 0 6px 16px rgba(6, 70, 173, 0.28);
+  transform: scale(1);
+  transition: transform 0.18s ease;
+}
+
+/* Slight grow on hover */
+.media-card:hover .play-overlay svg {
+  transform: scale(1.07);
+}
+
+/* Small badge (e.g., "Live", "HD") */
+.media-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(0,0,0,0.36);
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+
+/* Full-width single media variant (useful if you want a large preview) */
+.media-full {
+  grid-column: 1 / -1;
+  aspect-ratio: 16/9;
+}
+
+/* Responsive behavior: stack on small screens */
+@media (max-width: 420px) {
+  .media-wrapper {
+    width: 86%;
+    grid-template-columns: 1fr;
+  }
+  .weather-container {
+    width: 86%;
+  }
+}
+
+
